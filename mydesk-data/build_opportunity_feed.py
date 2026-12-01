@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "mydesk-data" / "opportunities"
 OUTPUT = ROOT / "mydesk-data" / "opportunity-feed.json"
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}\.json")
@@ -31,6 +31,8 @@ def main() -> None:
         if PRIVATE_FIELDS.intersection(row.keys()) or BLOCKED_TEXT.search(str(row.get("body", ""))):
             raise ValueError(f"Potential personal information or unsupported markup: {path.name}")
         entries.append({"path": f"mydesk-data/opportunities/{path.name}", "revision": git_blob_sha(raw)})
+    if not entries:
+        raise RuntimeError(f"No valid opportunity archives found in {SOURCE}; refusing to publish an empty index")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     data = {"schema_version": 1, "source": "intel", "count": len(entries), "items": entries}
     OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
