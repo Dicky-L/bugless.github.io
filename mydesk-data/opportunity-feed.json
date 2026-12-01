@@ -1,8 +1,92 @@
 {
   "schema_version": 1,
   "source": "intel",
-  "count": 1,
+  "count": 22,
   "items": [
+    {
+      "path": "mydesk-data/opportunities/2026-12-01.json",
+      "revision": "de95cbbe69fe4af0d0cc154a0ec1614bf016aa41"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-27.json",
+      "revision": "f86b35848e9c62f8b723ddc5a57fe2dba51c0422"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-24.json",
+      "revision": "67c19cb457e7a1d45c6f2407b001bd26d7998b8c"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-23.json",
+      "revision": "cb19552a25d836fc6b1d41a690e850c48131a7f3"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-22.json",
+      "revision": "899ce622e1a5017182342f2ea8e4e1ed386b91fa"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-21.json",
+      "revision": "bd0d2991a41bff8bd91ea20c7d3f5d0e14ed80d3"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-19.json",
+      "revision": "4875991d21cd05492a43510b722e22b493ccb046"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-18.json",
+      "revision": "3de958f3d829790fce516a6acd675caeb70e3c9a"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-17.json",
+      "revision": "f449fd27cf162f9f8793f24f2b2d210572844ead"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-16.json",
+      "revision": "dcc63f7d6f19c9a8a9fe15956c852272eeb9dae7"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-15.json",
+      "revision": "8f2d8788c257a3eae70810dd7f7b43ce0a0dbce0"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-14.json",
+      "revision": "ab58ffcbca9a0d62ef55c6795b5019f3a53bbffe"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-13.json",
+      "revision": "51c934346c26a3dd6390aff8635249cfb999aab8"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-12.json",
+      "revision": "23e5d76fad4cc92db33c92df1c759d05c1fc26f3"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-11.json",
+      "revision": "adda46f08a342ca5de7ab2cef662979377d738a4"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-10.json",
+      "revision": "60c4c8be3486f2378754e0403d15d5f0623aa7be"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-09.json",
+      "revision": "3c44ca898824e9b920f4fb3430842d6462202810"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-08.json",
+      "revision": "0f4ae26b6f9e0ef5fd399ca4de48a18393ffb40f"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-07.json",
+      "revision": "25354b23ab0e6a1e11afabc6ac3b41e35a42c351"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-06.json",
+      "revision": "51562db6438cef7fa1c968343806a48009213cc5"
+    },
+    {
+      "path": "mydesk-data/opportunities/2026-11-05.json",
+      "revision": "2002e42b3097afe671b8eaac77a120603b44f809"
+    },
     {
       "path": "mydesk-data/opportunities/2026-11-04.json",
       "revision": "d751d69848574fc70570d426d21bc07e98232948"
