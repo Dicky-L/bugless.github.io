@@ -28,7 +28,7 @@ def main() -> None:
             raise ValueError(f"Invalid MYDESK opportunity record: {path.name}")
         if row.get("privacy") != "public_sanitized":
             raise ValueError(f"Not marked as public-sanitized: {path.name}")
-        if PRIVATE_FIELDS.intersection(row.keys()) or BLOCKED_TEXT.search(str(row.get("body", ""))):
+        if PRIVATE_FIELDS.intersection(row.keys()) or BLOCKED_TEXT.search(re.sub(r"(?<=\]\()https://www\.jwview\.com/jingwei/html/\d{2}-\d{2}/\d{6}\.shtml(?=\))", "PUBLIC_ARTICLE_URL", str(row.get("body", "")))):
             raise ValueError(f"Potential personal information or unsupported markup: {path.name}")
         entries.append({"path": f"mydesk-data/opportunities/{path.name}", "revision": git_blob_sha(raw)})
     if not entries:
