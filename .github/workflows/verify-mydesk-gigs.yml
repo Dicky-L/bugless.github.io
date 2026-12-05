@@ -1,0 +1,81 @@
+name: Verify MYDESK gig delivery
+on:
+  schedule:
+    # Beijing 13:50 and 21:50; separate from report production.
+    - cron: '50 5 * * *'
+    - cron: '50 13 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify latest due archive and matching index revision
+        env:
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from datetime import datetime, timedelta, time
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          now = datetime.now(ZoneInfo("Asia/Shanghai"))
+          cron = os.environ.get("SCHEDULE_CRON", "")
+          slots = {"noon": time(13, 50), "evening": time(21, 50)}
+          if cron == "50 5 * * *":
+              slots = {"noon": slots["noon"]}
+          elif cron == "50 13 * * *":
+              slots = {"evening": slots["evening"]}
+          root = Path("mydesk-data")
+          errors = []
+          try:
+              feed = json.loads((root / "feed.json").read_text(encoding="utf-8"))
+              if feed.get("schema_version") != 1 or feed.get("source") != "gig":
+                  raise ValueError("unexpected feed schema or source")
+              revisions = {x["path"]: x["revision"] for x in feed["items"]}
+          except (OSError, ValueError, TypeError, KeyError) as exc:
+              errors.append(f"INDEX_INVALID: {exc}")
+              revisions = {}
+          for slot, deadline in slots.items():
+              day = now.date() - timedelta(days=int(now.time() < deadline))
+              date = day.isoformat()
+              path = root / "gigs" / f"{date}-{slot}.json"
+              try:
+                  raw = path.read_bytes()
+                  report = json.loads(raw)
+                  expected = {"schema_version": 1, "id": f"gig-{date}-{slot}",
+                              "category": "gig", "date": date, "slot": slot}
+                  for key, value in expected.items():
+                      if report.get(key) != value:
+                          raise ValueError(f"invalid {key}")
+                  for key in ("title", "summary", "body", "source"):
+                      if not isinstance(report.get(key), str) or not report[key].strip():
+                          raise ValueError(f"empty or invalid {key}")
+                  if type(report.get("recommended_count")) is not int or report["recommended_count"] < 0:
+                      raise ValueError("invalid recommended_count")
+                  if type(report.get("verified")) is not bool:
+                      raise ValueError("invalid verified")
+                  revision = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+                  if revisions.get(path.as_posix()) != revision:
+                      errors.append(f"INDEX_STALE: {path}")
+                  else:
+                      print(f"PASS archive and index: {path} (recommendations={report['recommended_count']})")
+              except FileNotFoundError:
+                  errors.append(f"ARCHIVE_MISSING: {path}")
+              except (OSError, ValueError, TypeError, KeyError) as exc:
+                  errors.append(f"ARCHIVE_INVALID: {path}: {exc}")
+          print(f"Checked at {now.isoformat()}; this verifies delivery, not market coverage or phone notifications.")
+          for error in errors:
+              print(f"::error::{error}")
+          if errors:
+              raise SystemExit(1)
+          PY
